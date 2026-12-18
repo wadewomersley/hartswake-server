@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "id": "the-wild-hunt",
+  "name": "The Wild Hunt",
+  "author": "Hartswake",
+  "description": "A first game for 5-15 players. Compare clues about seats and votes. Town wins by executing the Strigoi. The Hunt wins if the Strigoi is one of the last 2 active players.",
+  "characters": [
+    {
+      "id": "postie",
+      "name": "Postie",
+      "category": "Town",
+      "symbol": "mail",
+      "ability": "You start knowing how many of the next 2 players clockwise from you are evil.",
+      "guidance": "Tell the Postie how many of the next 2 players clockwise are evil.",
+      "reminders": []
+    },
+    {
+      "id": "signal",
+      "name": "Signal Keeper",
+      "category": "Town",
+      "symbol": "radio",
+      "ability": "You start knowing how many evil players sit in odd-numbered seats.",
+      "guidance": "Count evil players in seats 1, 3, 5 and so on. Give just the number.",
+      "reminders": []
+    },
+    {
+      "id": "bailiff",
+      "name": "River Bailiff",
+      "category": "Town",
+      "symbol": "fish",
+      "ability": "On the 1st night, choose another player. You learn if either of their neighbours is evil.",
+      "guidance": "Check the seats immediately beside the chosen player. Answer yes if at least 1 is evil, even if both are.",
+      "reminders": []
+    },
+    {
+      "id": "graft",
+      "name": "Orchardist",
+      "category": "Town",
+      "symbol": "apple",
+      "ability": "You start knowing 1 Town character that nobody was dealt.",
+      "guidance": "Name an unused Town character. Exclude the character shown to the Sleepwalker. You may name a bluff the Strigoi received.",
+      "reminders": []
+    },
+    {
+      "id": "dealer",
+      "name": "Antique Dealer",
+      "category": "Town",
+      "requiresCategory": "Hellspawn",
+      "symbol": "gem",
+      "ability": "You start knowing 1 Hellspawn character in play.",
+      "guidance": "Name 1 Hellspawn character without naming the player. If there are no Hellspawn, say \"None\".",
+      "reminders": []
+    },
+    {
+      "id": "usher",
+      "name": "Cinema Usher",
+      "category": "Town",
+      "symbol": "ticket",
+      "ability": "Each night*, you learn how many evil players voted yes in today's 1st completed vote.",
+      "guidance": "Count evil players who voted yes in the 1st completed vote, including final votes. If no vote was completed, say \"No vote today\".",
+      "reminders": []
+    },
+    {
+      "id": "locksmith",
+      "name": "Locksmith",
+      "category": "Town",
+      "requiresCategory": "Hellspawn",
+      "symbol": "key",
+      "ability": "Each night, you learn if a Hellspawn chose you or either of your neighbours tonight.",
+      "guidance": "Check all Hellspawn choices, including blocked or unsuccessful ones. Answer yes or no. Ignore the Strigoi's choice.",
+      "reminders": []
+    },
+    {
+      "id": "archivist",
+      "name": "Archivist",
+      "category": "Town",
+      "symbol": "book",
+      "ability": "Each night*, you learn if anyone executed today sat beside the Strigoi.",
+      "guidance": "Look at the 2 seats immediately beside the Strigoi. Answer yes if either occupant was executed today. If nobody was executed, say \"No execution\". Otherwise answer no.",
+      "reminders": []
+    },
+    {
+      "id": "gardener",
+      "name": "Grave Gardener",
+      "category": "Town",
+      "symbol": "flower",
+      "ability": "Once per game, at night*, choose a dead or executed player. You learn their alignment.",
+      "guidance": "Offer the choice if anyone is dead or executed, including today's execution. Mark the ability spent on a valid choice and answer good or evil.",
+      "reminders": ["Ability spent"]
+    },
+    {
+      "id": "innkeeper",
+      "name": "Innkeeper",
+      "category": "Town",
+      "symbol": "cup",
+      "ability": "On the 1st night, choose another player. They're protected from the Hunt on the 2nd night.",
+      "guidance": "Mark the chosen seat. Protection lasts through the 2nd night even if the Innkeeper is executed first. Clear it at the 2nd dawn.",
+      "reminders": ["Protected on night 2"]
+    },
+    {
+      "id": "reed",
+      "name": "Reed Witch",
+      "category": "Town",
+      "symbol": "leaf",
+      "ability": "Once per game, at night*, you may protect both your neighbours from the Hunt tonight.",
+      "guidance": "Ask whether to use the ability. If yes, mark it spent and protect both adjacent seats until dawn. Don't skip over dead or executed players.",
+      "reminders": ["Protected tonight", "Ability spent"]
+    },
+    {
+      "id": "piper",
+      "name": "Busker",
+      "category": "Town",
+      "symbol": "music",
+      "ability": "If the Hunt kills you, both your neighbours learn that you were the Busker.",
+      "guidance": "Only after a successful kill, privately tell both immediate neighbours who the Busker was, even if either neighbour is dead or executed.",
+      "reminders": []
+    },
+    {
+      "id": "porter",
+      "name": "Night Porter",
+      "category": "Town",
+      "symbol": "door",
+      "ability": "If the Hunt kills you, you learn how many evil players are still active.",
+      "guidance": "Only after a successful kill, count active evil players and give the Night Porter the number before dawn.",
+      "reminders": []
+    },
+    {
+      "id": "wanderer",
+      "name": "Wayward Walker",
+      "category": "Cursed",
+      "symbol": "boot",
+      "ability": "You're good. Clues that give a number of evil players count you as evil.",
+      "guidance": "Count the Walker as evil for the Signal Keeper, Postie, Cinema Usher and Night Porter. For all other clues they're good. Apply the Mirror Fiend last.",
+      "reminders": []
+    },
+    {
+      "id": "tenant",
+      "name": "Hollow Tenant",
+      "category": "Cursed",
+      "symbol": "house",
+      "ability": "If you're executed, the Strigoi learns your nominator's character that night.",
+      "guidance": "After a vote executes the Tenant, tell the Strigoi the nominator's true character. Skip if there was no nominator.",
+      "reminders": []
+    },
+    {
+      "id": "moth",
+      "name": "Moth Child",
+      "category": "Cursed",
+      "symbol": "moon",
+      "ability": "The Hunt can kill you even when you're protected.",
+      "guidance": "Ignore all protection if the Strigoi chooses the Moth Child. Don't tell anyone that protection failed.",
+      "reminders": []
+    },
+    {
+      "id": "sleepwalker",
+      "name": "Sleepwalker",
+      "category": "Cursed",
+      "appearsAs": "Town",
+      "symbol": "cloud",
+      "ability": "You think you're a Town character, but you don't have their ability. The Keeper may give you false information.",
+      "guidance": "Run the steps for the Town character shown to this player. Ask for choices as usual, but ignore them. Give plausible clues. Don't trigger effects on other players.",
+      "reminders": []
+    },
+    {
+      "id": "jackdaw",
+      "name": "Mind Leech",
+      "category": "Hellspawn",
+      "symbol": "eye",
+      "ability": "Each night, choose another player. You learn their character.",
+      "guidance": "Tell the Mind Leech the chosen player's true character, even if that player sees a different one.",
+      "reminders": ["Chosen player"]
+    },
+    {
+      "id": "mist",
+      "name": "Hush Demon",
+      "category": "Hellspawn",
+      "symbol": "eye-off",
+      "ability": "Each night, choose a player. They receive no clues from abilities tonight.",
+      "guidance": "Act after the evil team meets. Block all clues the chosen player would receive tonight, including clues from other players. Say \"Blocked\" instead. Choices and protection still work.",
+      "reminders": ["Clues blocked"]
+    },
+    {
+      "id": "mask",
+      "name": "Mirror Fiend",
+      "category": "Hellspawn",
+      "symbol": "mask",
+      "ability": "Once per game, at night, choose an active player. They count as the opposite alignment for clues tonight.",
+      "guidance": "If used, mark the ability spent. Reverse good and evil for clues about this player until dawn. Apply this after the Wayward Walker. Character names, teams and actual votes stay the same.",
+      "reminders": ["Opposite alignment", "Ability spent"]
+    },
+    {
+      "id": "bramble",
+      "name": "Hellhound",
+      "category": "Hellspawn",
+      "symbol": "paw",
+      "ability": "Each night*, choose a player. They lose any protection from the Hunt tonight.",
+      "guidance": "Remove protection from the chosen seat before the Strigoi acts. Record the choice even if the seat had no protection.",
+      "reminders": ["Unprotected"]
+    },
+    {
+      "id": "strigoi",
+      "name": "Strigoi",
+      "category": "Archfiend",
+      "symbol": "skull",
+      "ability": "Each night*, choose another active player. They die unless protected.",
+      "guidance": "The target can be a Hellspawn. Check protection, ignoring it for the Moth Child. Mark a successful kill now. Resolve death clues before announcing the death at dawn.",
+      "reminders": ["Target", "Dead at dawn"]
+    }
+  ],
+  "firstNight": [
+    {
+      "name": "Evil team",
+      "description": "Evil players learn who else is evil. The Strigoi learns 3 Town characters that aren't in play.",
+      "instruction": "Privately tell the Strigoi and the Hellspawn who their allies are. Give the Strigoi 3 unused Town characters to bluff as. Exclude the character shown to the Sleepwalker. If fewer than 3 are available, give all of them."
+    },
+    {
+      "role": "mist",
+      "name": "Hush Demon",
+      "kind": "player",
+      "instruction": "Act after the evil team meets. Block all clues the chosen player would receive tonight, including clues from other players. Say \"Blocked\" instead. Choices and protection still work."
+    },
+    {
+      "role": "mask",
+      "name": "Mirror Fiend",
+      "kind": "player",
+      "instruction": "If used, mark the ability spent. Reverse good and evil for clues about this player until dawn. Apply this after the Wayward Walker. Character names, teams and actual votes stay the same."
+    },
+    {
+      "role": "jackdaw",
+      "name": "Mind Leech",
+      "kind": "player",
+      "instruction": "Tell the Mind Leech the chosen player's true character, even if that player sees a different one."
+    },
+    {
+      "role": "innkeeper",
+      "name": "Innkeeper",
+      "kind": "player",
+      "instruction": "Mark the chosen seat. Protection lasts through the 2nd night even if the Innkeeper is executed first. Clear it at the 2nd dawn."
+    },
+    {
+      "role": "postie",
+      "name": "Postie",
+      "instruction": "Tell the Postie how many of the next 2 players clockwise are evil."
+    },
+    {
+      "role": "signal",
+      "name": "Signal Keeper",
+      "instruction": "Count evil players in seats 1, 3, 5 and so on. Give just the number."
+    },
+    {
+      "role": "bailiff",
+      "name": "River Bailiff",
+      "kind": "player",
+      "instruction": "Check the seats immediately beside the chosen player. Answer yes if at least 1 is evil, even if both are."
+    },
+    {
+      "role": "graft",
+      "name": "Orchardist",
+      "instruction": "Name an unused Town character. Exclude the character shown to the Sleepwalker. You may name a bluff the Strigoi received."
+    },
+    {
+      "role": "dealer",
+      "name": "Antique Dealer",
+      "instruction": "Name 1 Hellspawn character without naming the player. If there are no Hellspawn, say \"None\"."
+    },
+    {
+      "role": "locksmith",
+      "name": "Locksmith",
+      "instruction": "Check all Hellspawn choices, including blocked or unsuccessful ones. Answer yes or no. Ignore the Strigoi's choice."
+    },
+    {
+      "name": "Dawn",
+      "description": "The 1st day begins. No one dies on the 1st night.",
+      "instruction": "Give any remaining information and start the 1st day. Clear reminders that expire at dawn."
+    }
+  ],
+  "otherNights": [
+    {
+      "name": "Start of night",
+      "description": "Check today's first completed vote and execution. Skip a character who is dead or executed unless that event triggers their ability.",
+      "instruction": "Check for a winner before continuing. Check today's first completed vote and execution in History. On night 2, check the Innkeeper's mark."
+    },
+    {
+      "role": "mist",
+      "name": "Hush Demon",
+      "kind": "player",
+      "instruction": "Act after the evil team meets. Block all clues the chosen player would receive tonight, including clues from other players. Say \"Blocked\" instead. Choices and protection still work."
+    },
+    {
+      "role": "mask",
+      "name": "Mirror Fiend",
+      "kind": "player",
+      "instruction": "If used, mark the ability spent. Reverse good and evil for clues about this player until dawn. Apply this after the Wayward Walker. Character names, teams and actual votes stay the same."
+    },
+    {
+      "role": "jackdaw",
+      "name": "Mind Leech",
+      "kind": "player",
+      "instruction": "Tell the Mind Leech the chosen player's true character, even if that player sees a different one."
+    },
+    {
+      "role": "tenant",
+      "name": "Hollow Tenant",
+      "instruction": "After a vote executes the Tenant, tell the Strigoi the nominator's true character. Skip if there was no nominator."
+    },
+    {
+      "role": "reed",
+      "name": "Reed Witch",
+      "instruction": "Ask whether to use the ability. If yes, mark it spent and protect both adjacent seats until dawn. Don't skip over dead or executed players."
+    },
+    {
+      "role": "bramble",
+      "name": "Hellhound",
+      "kind": "player",
+      "instruction": "Remove protection from the chosen seat before the Strigoi acts. Record the choice even if the seat had no protection."
+    },
+    {
+      "role": "locksmith",
+      "name": "Locksmith",
+      "instruction": "Check all Hellspawn choices, including blocked or unsuccessful ones. Answer yes or no. Ignore the Strigoi's choice."
+    },
+    {
+      "role": "usher",
+      "name": "Cinema Usher",
+      "instruction": "Count evil players who voted yes in the 1st completed vote, including final votes. If no vote was completed, say \"No vote today\"."
+    },
+    {
+      "role": "archivist",
+      "name": "Archivist",
+      "instruction": "Look at the 2 seats immediately beside the Strigoi. Answer yes if either occupant was executed today. If nobody was executed, say \"No execution\". Otherwise answer no."
+    },
+    {
+      "role": "gardener",
+      "name": "Grave Gardener",
+      "kind": "player",
+      "instruction": "Offer the choice if anyone is dead or executed, including today's execution. Mark the ability spent on a valid choice and answer good or evil."
+    },
+    {
+      "role": "strigoi",
+      "name": "Strigoi",
+      "kind": "player",
+      "instruction": "The target can be a Hellspawn. Check protection, ignoring it for the Moth Child. Mark a successful kill now. Resolve death clues before announcing the death at dawn."
+    },
+    {
+      "role": "piper",
+      "name": "Busker",
+      "instruction": "Only after a successful kill, privately tell both immediate neighbours who the Busker was, even if either neighbour is dead or executed."
+    },
+    {
+      "role": "porter",
+      "name": "Night Porter",
+      "instruction": "Only after a successful kill, count active evil players and give the Night Porter the number before dawn."
+    },
+    {
+      "name": "Dawn",
+      "description": "The Keeper announces any death and checks for a winner.",
+      "instruction": "Announce any death. Clear tonight's marks, keeping spent abilities. If only 2 players are active and the Strigoi is one of them, the Hunt wins."
+    }
+  ],
+  "compositions": {}
+}

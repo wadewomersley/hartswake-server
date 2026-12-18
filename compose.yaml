@@ -1,0 +1,76 @@
+name: hartswake
+services:
+  server:
+    image: hartswake-server:0.1.0
+    pull_policy: never
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_URL: https://${SITE_HOST:?Set SITE_HOST}
+      SETUP_CODE: ${SETUP_CODE:?Generate SETUP_CODE}
+      TRUST_PROXY: '1'
+      LIVEKIT_URL: wss://${VOICE_HOST:?Set VOICE_HOST}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:?Generate LIVEKIT_API_KEY}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:?Generate LIVEKIT_API_SECRET}
+    volumes:
+      - game:/app/data
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3100/api/health').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 30s
+      start_period: 10s
+      timeout: 5s
+      retries: 3
+
+  livekit:
+    image: livekit/livekit-server:v1.14.1
+    restart: unless-stopped
+    environment:
+      LIVEKIT_KEYS: '${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}'
+      LIVEKIT_CONFIG: |
+        port: 7880
+        rtc:
+          node_ip: "${PUBLIC_IP:?Set PUBLIC_IP to the public IPv4 address}"
+          use_external_ip: false
+          udp_port: 7882
+          tcp_port: 7881
+          stun_servers:
+            - "${TURN_HOST:?Set TURN_HOST}:3478"
+        turn:
+          enabled: true
+          domain: "${TURN_HOST}"
+          external_tls: true
+          tls_port: 443
+          udp_port: 3478
+        logging:
+          level: warn
+    ports:
+      - '7881:7881/tcp'
+      - '7882:7882/udp'
+      - '3478:3478/udp'
+
+  caddy:
+    build: ./deploy
+    restart: unless-stopped
+    depends_on: [server, livekit]
+    networks: [default, web]
+    environment:
+      SITE_HOST: ${SITE_HOST}
+      WEB_UPSTREAM: ${WEB_UPSTREAM:-}
+      VOICE_HOST: ${VOICE_HOST}
+      TURN_HOST: ${TURN_HOST}
+    volumes:
+      - certificates:/data
+      - caddy-config:/config
+    ports:
+      - '80:80/tcp'
+      - '443:443/tcp'
+
+volumes:
+  game:
+  certificates:
+  caddy-config:
+
+networks:
+  web:
+    name: ${WEB_NETWORK:-${COMPOSE_PROJECT_NAME}_web}
+    external: ${WEB_NETWORK_EXTERNAL:-false}

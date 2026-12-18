@@ -1,0 +1,59 @@
+name: hartswake-dev
+services:
+  server:
+    image: node:26.15.0-bookworm-slim
+    working_dir: /app
+    volumes:
+      - ./package.json:/app/package.json:ro
+      - ./package-lock.json:/app/package-lock.json:ro
+      - ./.editorconfig:/app/.editorconfig:ro
+      - ./.gitignore:/app/.gitignore:ro
+      - ./.prettierrc.json:/app/.prettierrc.json:ro
+      - ./eslint.config.js:/app/eslint.config.js:ro
+      - ./tsconfig.json:/app/tsconfig.json:ro
+      - ./scripts:/app/scripts:ro
+      - ./src:/app/src:ro
+      - ./tests:/app/tests:ro
+      - server_modules:/app/node_modules
+      - games:/app/data
+    environment:
+      SETUP_CODE: ${DEV_SETUP_CODE:?Run npm run dev to create .env.dev}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:5173}
+      LIVEKIT_URL: ${LIVEKIT_URL:-ws://localhost:5173}
+      LIVEKIT_API_KEY: hartswake-dev
+      LIVEKIT_API_SECRET: ${DEV_LIVEKIT_SECRET:?Run npm run dev to create .env.dev}
+    command: sh -c 'npm ci --ignore-scripts --no-audit --no-fund && npm run dev:server'
+    ports:
+      - '127.0.0.1:3100:3100'
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3100/api/health').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 3s
+      start_period: 90s
+      timeout: 2s
+      retries: 3
+
+  livekit:
+    image: livekit/livekit-server:v1.14.1
+    environment:
+      LIVEKIT_KEYS: 'hartswake-dev: ${DEV_LIVEKIT_SECRET:?Run npm run dev to create .env.dev}'
+      LIVEKIT_CONFIG: |
+        rtc:
+          node_ip: "${HARTSWAKE_LAN_IP:-127.0.0.1}"
+          use_external_ip: false
+          udp_port: 7882
+          tcp_port: 7881
+        logging:
+          level: warn
+    ports:
+      - '127.0.0.1:7880:7880'
+      - '${HARTSWAKE_LAN_IP:-127.0.0.1}:7881:7881/tcp'
+      - '${HARTSWAKE_LAN_IP:-127.0.0.1}:7882:7882/udp'
+
+volumes:
+  server_modules:
+  games:
+
+networks:
+  default:
+    name: hartswake-dev-link
+    external: true

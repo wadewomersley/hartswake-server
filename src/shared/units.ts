@@ -1,0 +1,9 @@
+export const msPerSecond = 1000
+export const secondsPerMinute = 60
+export const minutesPerHour = 60
+export const hoursPerDay = 24
+export const msPerMinute = msPerSecond * secondsPerMinute
+export const secondsPerDay = hoursPerDay * minutesPerHour * secondsPerMinute
+export const bytesPerKiB = 1024
+export const bytesPerMiB = bytesPerKiB ** 2
+export const percentScale = 100

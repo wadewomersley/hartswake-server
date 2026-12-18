@@ -1,0 +1,61 @@
+{
+	log default {
+		exclude http.log.error
+	}
+
+	servers :443 {
+		protocols h1 h2
+		listener_wrappers {
+			layer4 {
+				@turn tls sni {$TURN_HOST}
+				route @turn {
+					tls
+					proxy tcp/livekit:443
+				}
+			}
+			tls
+		}
+	}
+}
+
+{$SITE_HOST} {
+	tls {
+		protocols tls1.3
+	}
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+		Permissions-Policy "camera=(), microphone=(self), geolocation=()"
+		Content-Security-Policy "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' wss://{$SITE_HOST} https://{$VOICE_HOST} wss://{$VOICE_HOST}"
+	}
+
+	handle /api/* {
+		reverse_proxy server:3100
+	}
+	@web expression `"{$WEB_UPSTREAM}" != ""`
+	handle @web {
+		reverse_proxy {$WEB_UPSTREAM:127.0.0.1:8080}
+	}
+	handle {
+		respond 404
+	}
+}
+
+{$VOICE_HOST} {
+	tls {
+		protocols tls1.3
+	}
+	@signalling path /rtc /rtc/*
+	handle @signalling {
+		reverse_proxy livekit:7880
+	}
+	handle {
+		respond 404
+	}
+}
+
+{$TURN_HOST} {
+	respond 404
+}

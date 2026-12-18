@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env*
+!.env.example
+.dev-certs/
+data/
+*.sqlite*
+.DS_Store
+test-results/
+playwright-report/
+compose.override.yaml
